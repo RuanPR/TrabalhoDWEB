@@ -1,0 +1,36 @@
+CREATE DATABASE grh;
+USE grh;
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    senha VARCHAR(255),
+    tipo ENUM('usuario','admin') DEFAULT 'usuario',
+    bloqueado BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE jogos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150),
+    descricao TEXT,
+    ano INT
+);
+
+CREATE TABLE reviews (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT,
+    jogo_id INT,
+    nota INT CHECK (nota BETWEEN 1 AND 10),
+    comentario TEXT,
+    data_review TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+    FOREIGN KEY (jogo_id) REFERENCES jogos(id)
+);
+
+CREATE TABLE jogados (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT,
+    jogo_id INT,
+    data_registro DATETIME DEFAULT CURRENT_TIMESTAMP;
+);
